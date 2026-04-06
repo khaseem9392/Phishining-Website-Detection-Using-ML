@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Graph - Accuracy Comparison</title>
+
+  <!-- CSS and Fonts -->
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header id="header" class="fixed-top">
+    <div class="container d-flex align-items-center">
+      <h1 class="logo"><a href="/">PHISHING WEBSITE DETECTION</a></h1>
+      <a href="index.html" class="logo"><img src="/static/assets/img/logo.png" alt="" class="img-fluid"></a>
+      <nav class="nav-menu d-none d-lg-block">
+        <ul>
+          <li><a href="/userhome">Home</a></li>
+          <li><a href="/load data">Load Data</a></li>
+          <li><a href="/view data">View Data</a></li>
+          <li><a href="/model">Select Model</a></li>
+          <li><a href="/prediction">Prediction</a></li>
+          <li class="active"><a href="/graph">Graph</a></li>
+          <li><a href="/login">Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Graph Display -->
+  <div class="container" style="margin-top: 150px;">
+    <div class="row justify-content-center">
+      <div class="col-md-10 text-center">
+        <h3 class="text-primary mb-4">Model Accuracy Comparison</h3>
+        <img src="{{ graph_image }}" alt="Accuracy Chart" class="img-fluid rounded shadow">
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="static/assets/vendor/jquery/jquery.min.js"></script>
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

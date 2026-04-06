@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Phishing Website Detection - Load Data</title>
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/css/style.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f7f9fc;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    header {
+      background: #ffffff; /* White background */
+      border-bottom: 1px solid #ddd;
+    }
+    header .logo a {
+      color: #000;
+      font-weight: bold;
+      font-size: 22px;
+      text-decoration: none;
+    }
+    header .nav-menu ul li a {
+      color: #000 !important;   /* Black text */
+      padding: 10px 20px;
+      transition: all 0.3s;
+    }
+    header .nav-menu ul li a:hover,
+    header .nav-menu ul li.active a {
+      color: #1abc9c !important; /* Green highlight text only */
+      background: transparent !important; /* No background */
+    }
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    h3 {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    table th {
+      background-color: #2c3e50;
+      color: #fff;
+      text-align: center;
+    }
+    table td {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body style="background-color: #2c3e50;">
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top py-2">
+    <div class="container d-flex align-items-center justify-content-between">
+      <h1 class="logo mb-0"><a href="/">PHISHING WEBSITE DETECTION</a></h1>
+      <nav class="nav-menu d-none d-lg-block">
+        <ul class="d-flex mb-0">
+          <li><a href="/userhome">Home</a></li>
+          <li class="active"><a href="/load_data">Load Data</a></li>
+          <li><a href="/model">Select Model</a></li>
+          <li><a href="/prediction">Prediction</a></li>
+          <li><a href="/graph">Graph</a></li>
+          <li><a href="/login">LogOut</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- End Header -->
+
+  <!-- ======= Main Section ======= -->
+  <main style="margin-top: 100px;">
+    <div class="container">
+
+      <!-- Upload Message -->
+      {% if msg == "success" %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          ✅ CSV File Successfully Uploaded.
+          <button type="button" class="close" data-dismiss="alert">&times;</button>
+        </div>
+      {% elif msg == "invalid" %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          ⚠️ Please upload CSV files only.
+          <button type="button" class="close" data-dismiss="alert">&times;</button>
+        </div>
+      {% endif %}
+
+      <!-- Upload Card -->
+      <br><br><br><br><br>
+      <div class="card p-4 mt-3">
+        <h3 class="mb-3">📂 Load Dataset</h3>
+        <form action="{{ url_for('load_data') }}" method="post" enctype="multipart/form-data" class="d-flex align-items-center gap-2">
+          <input type="file" name="file" accept=".csv" class="form-control" required>
+          <button type="submit" class="btn btn-info">Upload</button>
+        </form>
+      </div>
+
+      <!-- Dataset Preview -->
+      {% if col_name and row_val %}
+        <div class="card p-4 mt-4">
+          <h4 class="mb-3">📊 Preview of Uploaded Dataset <small>(first 500 rows)</small></h4>
+          <div style="max-height:500px; overflow-y:auto;">
+            <table class="table table-bordered table-hover table-striped table-sm">
+              <thead>
+                <tr>
+                  {% for col in col_name %}
+                    <th>{{ col }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in row_val %}
+                  <tr>
+                    {% for item in row %}
+                      <td>{{ item }}</td>
+                    {% endfor %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {% endif %}
+
+    </div>
+  </main>
+  <!-- End Main -->
+
+  <!-- ======= Scripts ======= -->
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
